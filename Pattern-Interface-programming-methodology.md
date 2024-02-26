@@ -19,3 +19,16 @@ In the following image we are setting `total` as the output name, `vec` as the i
 
 ![Methodology to use GSParLib's Reduce pattern](https://github.com/GMAP/GSParLib/assets/6664617/b8f00c6c-27de-4427-8e08-432b398eb160)
 
+# Using GSParLib Pattern Interface on sequential code
+
+The following image illustrates applying these steps in a simple sequential vector sum function.
+We highlighted the GSParLib code in blue.
+The first step is to identify the stateless data-parallel regions of the code, which is the for loop that performs the vector summation.
+In the second step, we check if the operation (highlighted by a dashed orange box) is compatible with CUDA or OpenCL GPU kernel code.
+This operation is compatible with both backends.
+In the third step, we define the pattern with the operation from the second step.
+After defining the pattern, we set the parameters and run it using the `size` variable.
+This simple example demonstrates the application of GSParLib in sequential source code, which does not involve multi-core parallelism.
+
+![Applying the methodology on a sample Vector Sum algorithm](https://github.com/GMAP/GSParLib/assets/6664617/46c530c7-1b5e-4b3b-a0e4-f6764d4d49ae)
+
